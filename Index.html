@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine 💖</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #ffe6f0;
+      padding: 40px;
+    }
+    h1 {
+      color: #e60073;
+      font-size: 2.3em;
+    }
+    button {
+      font-size: 1.4em;
+      padding: 12px 25px;
+      margin: 12px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    #yes {
+      background: #ff4d88;
+      color: white;
+    }
+    #no {
+      background: white;
+      color: #ff4d88;
+      border: 2px solid #ff4d88;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1 id="text">Will you be my Valentine? 💕</h1>
+
+<button id="yes" onclick="yes()">YES 💖</button>
+<button id="no" onclick="no()">NO 😢</button>
+
+<script>
+let count = 0;
+const messages = [
+  "Are you sure? 🥺",
+  "Think again 😳",
+  "Pleaseeee 🥹",
+  "Last chance 😈",
+  "Okay fine… YES 💖"
+];
+
+function no() {
+  document.getElementById("text").innerText =
+    messages[Math.min(count, messages.length - 1)];
+  count++;
+  if (count === messages.length) {
+    yes();
+  }
+}
+
+function yes() {
+  document.body.innerHTML = `
+    <h1>YAY! 💖 You said YES! 💖</h1>
+    <h2>I knew it 😘</h2>
+    <div style="font-size:5em;">❤️✨💞✨❤️</div>
+  `;
+}
+</script>
+
+</body>
+</html>
